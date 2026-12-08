@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fit Stack Daily: one health product at a time, in 30 seconds</title>
+<meta name="description" content="Fit Stack Daily takes one health product at a time and shows what the seller's own page says about it, in 30 seconds: what is inside, the problem it claims to solve, and who it is for.">
+<meta name="theme-color" content="#0B2C31">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fit Stack Daily">
+<meta property="og:description" content="One health product at a time, in 30 seconds, from what the seller's own page says.">
+<link rel="canonical" href="https://mohospitality.github.io/fit-stack-daily-site/">
+<style>
+/* ============================================================
+   BRAND VARIABLES: the only place colours and fonts are set.
+   Swap these values and the whole page follows.
+   ============================================================ */
+:root{
+  /* type */
+  --font-display: "C059","Century Schoolbook","Century Schoolbook L","New Century Schoolbook",Georgia,"Times New Roman",serif;
+  --font-body: Carlito,Calibri,"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+
+  /* colour roles, not colour names, so a new palette drops straight in:
+     --bg page field | --surface cards | --surface-soft the empty video slots
+     --text copy | --muted secondary copy
+     --brand buttons and links | --brand-deep deepest surface (the FS mark)
+     --accent small numbers and the disclosure edge
+     --focus keyboard outline | --line / --line-strong borders */
+  --bg:           #0B2C31;
+  --surface:      #10413C;
+  --surface-soft: #081F29;
+  --text:         #DBE2DE;
+  --muted:        #A9BCB7;
+  --brand:        #2CBE7A;
+  --brand-deep:   #10413C;
+  --on-accent:    #081F29;
+  --accent:       #2CBE7A;
+  --focus:        #2CBE7A;
+  --line:         rgba(219,226,222,.14);
+  --line-strong:  rgba(219,226,222,.30);
+
+  /* size */
+  --wrap: 760px;
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(900px 460px at 16% -10%, rgba(44,190,122,.13), rgba(44,190,122,0) 70%);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.site-head{
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+.site-head .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:14px;padding-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+  background:var(--surface-soft);color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:15px;letter-spacing:.5px;
+  border:1.5px solid var(--accent);
+}
+.brand-name{
+  font-family:var(--font-display);
+  font-size:18px;line-height:1.15;letter-spacing:.2px;
+}
+.brand-name small{display:block;font-family:var(--font-body);font-size:11.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.head-link{
+  font-size:14px;font-weight:700;color:var(--text);
+  text-decoration:none;border:1px solid var(--line-strong);
+  padding:9px 13px;border-radius:999px;white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 26px}
+.eyebrow{
+  font-size:12px;letter-spacing:1.4px;text-transform:uppercase;
+  font-weight:700;color:var(--brand);margin:0 0 10px;
+}
+h1{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(30px,8vw,46px);
+  line-height:1.14;
+  margin:0 0 14px;
+  letter-spacing:-.2px;
+}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:38em}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:13px 20px;border-radius:999px;
+  font-weight:700;font-size:16px;text-decoration:none;
+}
+.btn-primary{background:var(--brand);color:var(--on-accent)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line-strong)}
+
+/* ---------- sections ---------- */
+section{padding:30px 0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(23px,5.6vw,30px);line-height:1.2;margin:0 0 6px;
+}
+.sub{color:var(--muted);margin:0 0 20px;font-size:16px}
+
+/* four things */
+.four{display:grid;gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 16px 14px;
+}
+.card h3{
+  font-family:var(--font-display);font-weight:400;
+  font-size:19px;margin:0 0 6px;line-height:1.25;
+}
+.card p{margin:0;font-size:15.5px;color:var(--muted)}
+.card .num{
+  display:inline-block;font-size:11.5px;letter-spacing:1px;font-weight:700;
+  color:var(--accent);text-transform:uppercase;margin-bottom:6px;
+}
+
+/* check steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{
+  counter-increment:step;
+  position:relative;padding:0 0 18px 46px;
+}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:1px;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;
+  font-family:var(--font-body);
+}
+.steps li::after{
+  content:"";position:absolute;left:14.5px;top:34px;bottom:2px;width:1px;background:var(--line);
+}
+.steps li:last-child::after{display:none}
+.steps h3{
+  font-family:var(--font-display);font-weight:400;
+  font-size:18px;margin:0 0 3px;line-height:1.3;
+}
+.steps p{margin:0;font-size:15.5px;color:var(--muted)}
+
+/* video grid */
+.videos{display:grid;gap:12px;grid-template-columns:1fr}
+.slot{
+  background:var(--surface-soft);
+  border:1.5px dashed var(--line-strong);
+  border-radius:var(--radius);
+  aspect-ratio:21/9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--muted);text-align:center;padding:12px;
+}
+.slot .play{
+  width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+}
+.slot span{font-size:13.5px;letter-spacing:.3px}
+.videos-note{font-size:15px;color:var(--muted);margin:14px 0 0}
+
+/* disclosure */
+.disclosure{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:var(--radius);
+  padding:16px;
+}
+.disclosure h2{font-size:20px;margin-bottom:8px}
+.disclosure p{margin:0 0 10px;font-size:15.5px;color:var(--muted)}
+.disclosure p:last-child{margin-bottom:0}
+
+/* contact */
+.contact{background:var(--surface-soft);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px}
+.contact h2{color:var(--text);margin-bottom:8px}
+.contact p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.contact a.mail{
+  display:inline-block;background:var(--accent);color:var(--on-accent);
+  font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;
+  word-break:break-all;
+}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 8px}
+footer a{color:var(--muted)}
+
+/* ---------- wider screens ---------- */
+@media (min-width:640px){
+  body{font-size:18px}
+  .hero{padding:52px 0 34px}
+  .four{grid-template-columns:1fr 1fr;gap:14px}
+  .videos{grid-template-columns:repeat(3,1fr)}
+  .slot{aspect-ratio:16/9}
+  .contact{padding:32px 30px}
+  section{padding:38px 0}
+}
+@media (min-width:900px){
+  :root{--wrap:880px}
+  .wrap{padding:0 24px}
+  h1{font-size:50px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">FS</span>
+      <span class="brand-name">Fit Stack Daily<small>Product breakdowns</small></span>
+    </a>
+    <!-- CHANNEL LINK: replace the href below with the handle he actually claims -->
+    <a class="head-link" href="https://www.youtube.com/@FitStackDaily" rel="noopener">YouTube</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <p class="eyebrow">One product at a time</p>
+      <h1>One health product. Thirty seconds. What the seller's page says.</h1>
+      <p class="lead">Fit Stack Daily takes one health product at a time and shows what the seller's own page says about it, in 30 seconds: what is inside, the problem it claims to solve, and who it is for.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/@FitStackDaily" rel="noopener">Watch on YouTube</a>
+        <a class="btn btn-ghost" href="#check">How we check a product</a>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section id="what">
+      <h2>What the channel gives you</h2>
+      <p class="sub">Four things, every video.</p>
+      <div class="four">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>30-second product breakdowns</h3>
+          <p>One product per video, no filler. You get the whole thing before you decide to keep watching.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>What the seller's page actually says</h3>
+          <p>The claims come from the seller's own page and are quoted as theirs. We do not rewrite them into ours.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Nutrition, meal plans, wellness books</h3>
+          <p>Nutrition and meal planning, whole foods, smoothie recipes, meal prep, wellness books and short programs.</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>No hype, no promises, no prices</h3>
+          <p>No guaranteed results, no medical advice, and no prices at all.</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section id="check">
+      <h2>How we check a product before we film it</h2>
+      <p class="sub">A product that fails this does not get a video.</p>
+      <ol class="steps">
+        <li>
+          <h3>We read the seller's page first</h3>
+          <p>Every claim in a video has to be traceable to that page. If it is not on the page, it is not in the video.</p>
+        </li>
+        <li>
+          <h3>We repeat the claim as the seller's</h3>
+          <p>What the page says is shown as what the seller says. We are not the seller and we do not add to their wording.</p>
+        </li>
+        <li>
+          <h3>We drop what should not be repeated</h3>
+          <p>Prices, guarantees, cure claims and medical advice come out, even when the page itself makes them.</p>
+        </li>
+        <li>
+          <h3>We use the seller's own product image</h3>
+          <p>The product picture is the one the seller publishes, unchanged. Nothing is redrawn or re-lettered.</p>
+        </li>
+      </ol>
+    </section>
+
+    <hr class="rule">
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <p class="sub">New videos as products are checked. This grid fills up as they land.</p>
+      <div class="videos">
+        <div class="slot"><span class="play" aria-hidden="true">▶</span><span>Coming soon</span></div>
+        <div class="slot"><span class="play" aria-hidden="true">▶</span><span>Coming soon</span></div>
+        <div class="slot"><span class="play" aria-hidden="true">▶</span><span>Coming soon</span></div>
+      </div>
+      <p class="videos-note">The first video goes up when the first product passes the check. Until then this page stays honest and empty.</p>
+    </section>
+
+    <section id="disclosure">
+      <div class="disclosure">
+        <h2>Affiliate disclosure</h2>
+        <p>Some videos carry affiliate links. If you buy through one, we may earn a commission at no extra cost to you. The price you pay is the same either way.</p>
+        <p>We are not the seller. We do not ship, support or guarantee the products. Nothing on this channel is medical advice or a promised result. If a health product matters to your treatment, ask a doctor.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Get in touch</h2>
+        <p>Something wrong in a video, a product you want checked, or a seller who wants a correction: write to us.</p>
+        <a class="mail" href="mailto:mo4hospitality@gmail.com">mo4hospitality@gmail.com</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Fit Stack Daily</strong>. Independent product breakdowns. No prices, no promises, no medical advice.</p>
+    <p><a href="https://www.youtube.com/@FitStackDaily" rel="noopener">YouTube</a> · <a href="mailto:mo4hospitality@gmail.com">mo4hospitality@gmail.com</a></p>
+    <p>© 2026 Fit Stack Daily</p>
+  </div>
+</footer>
+
+</body>
+</html>
